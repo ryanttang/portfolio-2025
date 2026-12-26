@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import DevProjectsModal from "@/components/DevProjectsModal";
+import LanguagePicker from "@/components/LanguagePicker";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { HelloContent } from "@/lib/content/schemas";
 import {
   FaEnvelope,
@@ -19,7 +21,15 @@ function mailtoHref(email: string) {
   return `mailto:${address}?subject=${encodeURIComponent("Hello from your card")}`;
 }
 
+/** Break a summary into paragraphs at its line breaks, or after its first sentence. */
+function splitSummary(summary: string) {
+  return summary.includes("\n")
+    ? summary.replace(/\n+/g, "\n\n")
+    : summary.replace(/\.\s+/, ".\n\n");
+}
+
 export default function HelloPageClient({ content }: { content: HelloContent }) {
+  const { lang, setLang, t } = useLanguage();
   const [showPortfolio, setShowPortfolio] = useState(false);
 
   const { greeting, links, whoICanHelp, consulting, cta } = content;
@@ -39,23 +49,26 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
         }}
       />
 
-      <Header />
+      <Header
+        t={t}
+        center={<LanguagePicker lang={lang} onChange={setLang} label={t("Language")} />}
+      />
 
       <main className="relative z-10 pt-24 sm:pt-28 pb-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10">
           <header className="flex flex-col gap-6">
             <div className="max-w-3xl">
               <p className="text-[#fdf0d5] text-sm font-semibold mb-3 tracking-wide">
-                {greeting.eyebrow}
+                {t(greeting.eyebrow)}
               </p>
               <h1
                 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.15] mb-4 tracking-tight"
                 style={{ textShadow: "0 4px 32px #232323cc" }}
               >
-                {greeting.headline}
+                {t(greeting.headline)}
               </h1>
               <p className="text-[#fdf0d5] text-[11px] sm:text-sm font-semibold tracking-wide mb-3 whitespace-nowrap overflow-x-auto scrollbar-none" style={{ scrollbarWidth: "none" }}>
-                {greeting.pillars}
+                {t(greeting.pillars)}
               </p>
               <div className="flex items-center gap-4 sm:gap-5 mb-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,23 +79,23 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-[#c4c4c8] text-sm sm:text-base font-bold leading-snug">
-                    {greeting.tagline}
+                    {t(greeting.tagline)}
                   </p>
                   {greeting.supporting ? (
                     <p className="text-[#c4c4c8] text-sm sm:text-base font-bold leading-snug mt-0.5">
-                      {greeting.supporting}
+                      {t(greeting.supporting)}
                     </p>
                   ) : null}
                   {greeting.availability ? (
                     <p className="text-[#fdf0d5]/80 text-xs sm:text-sm font-light italic tracking-wide mt-3 sm:mt-4">
-                      {greeting.availability}
+                      {t(greeting.availability)}
                     </p>
                   ) : null}
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-nowrap items-center justify-between gap-3 sm:gap-4 text-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-white">
               <div className="flex flex-nowrap items-center gap-3 sm:gap-5">
                 {links.linkedin ? (
                   <a
@@ -111,7 +124,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                     href={links.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Resume"
+                    aria-label={t("Resume")}
                     className="inline-flex items-center justify-center size-10 sm:size-11 shrink-0 text-2xl sm:text-3xl transition hover:text-[#fdf0d5]"
                   >
                     <FaFileAlt />
@@ -124,14 +137,14 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                   onClick={() => setShowPortfolio(true)}
                   className="inline-flex items-center justify-center h-10 sm:h-11 rounded-full px-3 sm:px-5 text-xs sm:text-sm font-semibold border-2 border-[#fdf0d5]/50 bg-transparent text-[#fdf0d5] transition hover:border-[#fdf0d5] hover:bg-[#fdf0d5]/10 whitespace-nowrap"
                 >
-                  View Portfolio
+                  {t("View Portfolio")}
                 </button>
                 {links.email ? (
                   <a
                     href={emailHref}
                     className="inline-flex items-center justify-center h-10 sm:h-11 rounded-full px-3 sm:px-5 text-xs sm:text-sm font-semibold border-2 border-[#fdf0d5] bg-[#232323] text-[#f5f5f5] shadow-[0_4px_18px_#fdf0d533] transition hover:bg-[#fdf0d5] hover:text-[#18181b] whitespace-nowrap"
                   >
-                    Connect With Me
+                    {t("Connect With Me")}
                   </a>
                 ) : null}
               </div>
@@ -139,7 +152,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
           </header>
 
           {showPortfolio ? (
-            <DevProjectsModal onClose={() => setShowPortfolio(false)} />
+            <DevProjectsModal t={t} onClose={() => setShowPortfolio(false)} />
           ) : null}
 
           <section aria-labelledby="who-help-heading">
@@ -147,7 +160,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
               id="who-help-heading"
               className="text-[#fdf0d5] text-xs sm:text-sm tracking-wide mb-4 font-semibold"
             >
-              {whoICanHelp.title}
+              {t(whoICanHelp.title)}
             </h2>
             <div className={cardClass}>
               <ul className="space-y-3">
@@ -156,7 +169,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                     key={item}
                     className="text-[#c4c4c8] text-sm sm:text-base leading-snug border-b border-[#fdf0d5]/15 pb-3 last:border-0 last:pb-0"
                   >
-                    {item}
+                    {t(item)}
                   </li>
                 ))}
               </ul>
@@ -168,7 +181,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
               id="services-heading"
               className="text-[#fdf0d5] text-xs sm:text-sm tracking-wide mb-4 font-semibold"
             >
-              What I Can Help With
+              {t("What I Can Help With")}
             </h2>
             <div className="grid grid-cols-1 min-[321px]:grid-cols-2 gap-3">
               {content.serviceSections.map((section, i) => {
@@ -183,9 +196,9 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                 return (
                   <div key={section.id} className={cardClass}>
                     <h3
-                      className={`inline-flex max-w-full items-center rounded-full border px-2.5 sm:px-3 py-1 text-xs sm:text-base font-semibold tracking-normal mb-3 whitespace-nowrap ${headerTone}`}
+                      className={`inline-flex max-w-full items-center rounded-full border px-2.5 sm:px-3 py-1 text-xs sm:text-base font-semibold tracking-normal mb-3 ${headerTone}`}
                     >
-                      {section.label}
+                      {t(section.label)}
                     </h3>
                     <ul className="space-y-2 sm:space-y-3">
                       {section.items.map((item) => (
@@ -193,7 +206,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                           key={item}
                           className="text-[#c4c4c8] text-xs sm:text-base leading-snug border-b border-[#fdf0d5]/15 pb-2 sm:pb-3 last:border-0 last:pb-0"
                         >
-                          {item}
+                          {t(item)}
                         </li>
                       ))}
                     </ul>
@@ -212,7 +225,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                 id="lifecycle-heading"
                 className="text-[#fdf0d5] text-xs sm:text-sm tracking-wide mb-4 font-semibold"
               >
-                How I Work
+                {t("How I Work")}
               </h2>
               <div className={`${cardClass} overflow-hidden flex-1 flex flex-col`}>
                 <ol className="relative pl-2 list-none flex-1 flex flex-col justify-between">
@@ -236,7 +249,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="pt-1 text-[#c4c4c8] text-xs sm:text-base leading-snug">
-                        {step}
+                        {t(step)}
                       </span>
                     </li>
                   ))}
@@ -252,14 +265,14 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                 id="skills-heading"
                 className="text-[#fdf0d5] text-xs sm:text-sm tracking-wide mb-4 font-semibold"
               >
-                Skills
+                {t("Skills")}
               </h2>
               <div className={`${cardClass} flex-1`}>
                 <div className="space-y-4">
                   {content.skillGroups.map((group) => (
                     <div key={group.skill}>
                       <h3 className="text-white text-sm sm:text-base font-semibold mb-2 leading-snug">
-                        {group.skill}
+                        {t(group.skill)}
                       </h3>
                       {group.disciplines.length > 0 ? (
                         <div className="flex flex-wrap gap-1.5">
@@ -268,7 +281,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                               key={item}
                               className="text-xs sm:text-sm text-[#c4c4c8] border border-[#fdf0d5]/20 rounded-lg px-2 py-0.5"
                             >
-                              {item}
+                              {t(item)}
                             </span>
                           ))}
                         </div>
@@ -289,18 +302,16 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                 id="retainers-heading"
                 className="text-[#fdf0d5] text-xs sm:text-sm tracking-wide mb-4 font-semibold"
               >
-                Retainers Services
+                {t("Retainers Services")}
               </h2>
               <div className="grid grid-cols-1 min-[321px]:grid-cols-2 gap-3 flex-1">
                 {content.retainers.map((tier) => (
                   <div key={tier.name} className={`${cardClass} h-full`}>
-                    <h3 className="text-base sm:text-xl font-bold text-white mb-2 sm:mb-3">
-                      {tier.name}
+                    <h3 className="text-base sm:text-xl font-bold text-white mb-2 sm:mb-3 hyphens-auto break-words">
+                      {t(tier.name)}
                     </h3>
                     <p className="text-[#c4c4c8] text-[10px] sm:text-sm leading-relaxed whitespace-pre-line">
-                      {tier.summary.includes("\n")
-                        ? tier.summary.replace(/\n+/g, "\n\n")
-                        : tier.summary.replace(/\.\s+/, ".\n\n")}
+                      {splitSummary(t(tier.summary))}
                     </p>
                   </div>
                 ))}
@@ -315,16 +326,14 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
                 id="consulting-heading"
                 className="text-[#fdf0d5] text-xs sm:text-sm tracking-wide mb-4 font-semibold"
               >
-                Consulting Services
+                {t("Consulting Services")}
               </h2>
               <div className={`${cardClass} border-[#fdf0d5]/45 flex-1`}>
-                <h3 className="text-base sm:text-xl font-bold text-white mb-2 sm:mb-3">
-                  {consulting.title}
+                <h3 className="text-base sm:text-xl font-bold text-white mb-2 sm:mb-3 hyphens-auto break-words">
+                  {t(consulting.title)}
                 </h3>
                 <p className="text-[#c4c4c8] text-[10px] sm:text-sm leading-relaxed whitespace-pre-line">
-                  {consulting.summary.includes("\n")
-                    ? consulting.summary.replace(/\n+/g, "\n\n")
-                    : consulting.summary.replace(/\.\s+/, ".\n\n")}
+                  {splitSummary(t(consulting.summary))}
                 </p>
               </div>
             </section>
@@ -332,9 +341,9 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
 
           <section className={`${cardClass} flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4`}>
             <div>
-              <h2 className="text-xl font-bold text-white mb-1">Ready to talk?</h2>
+              <h2 className="text-xl font-bold text-white mb-1">{t("Ready to talk?")}</h2>
               <p className="text-[#a1a1aa] text-base">
-                Feel free to reach out to discuss any project ideas
+                {t("Feel free to reach out to discuss any project ideas")}
               </p>
             </div>
             <a
@@ -342,7 +351,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
               className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold border-2 border-[#fdf0d5] bg-[#232323] text-[#f5f5f5] text-base shadow-[0_4px_18px_#fdf0d533] transition hover:bg-[#fdf0d5] hover:text-[#18181b] shrink-0"
             >
               <FaEnvelope className="text-xs" />
-              {cta.emailLabel}
+              {t(cta.emailLabel)}
             </a>
           </section>
         </div>

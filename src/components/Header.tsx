@@ -8,7 +8,16 @@ const navLinks = [
   { label: "Resume", href: "/RyanTangResume2025.png", download: true },
 ];
 
-export default function Header({ menuHidden = false }: { menuHidden?: boolean }) {
+export default function Header({
+  menuHidden = false,
+  center,
+  t = (text) => text,
+}: {
+  menuHidden?: boolean;
+  /** Optional content for the middle of the bar, e.g. the language picker. */
+  center?: React.ReactNode;
+  t?: (text: string) => string;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -49,8 +58,7 @@ export default function Header({ menuHidden = false }: { menuHidden?: boolean })
             100% { transform: rotate(-10deg); }
           }
         `}</style>
-        {/* Greeting Typewriter Animation */}
-        <div className="col-span-1" />
+        <div className="col-span-1 justify-self-center">{center}</div>
         {/* Hamburger Menu */}
         <button
           className={`flex flex-col justify-center items-center w-14 h-14 col-span-1 justify-self-end transition-opacity duration-200${menuHidden ? " invisible pointer-events-none" : ""}`}
@@ -59,7 +67,7 @@ export default function Header({ menuHidden = false }: { menuHidden?: boolean })
             e.stopPropagation();
             setOpen((v) => !v);
           }}
-          aria-label="Toggle menu"
+          aria-label={t("Toggle menu")}
           aria-hidden={menuHidden}
           tabIndex={menuHidden ? -1 : 0}
           style={{ 
@@ -160,7 +168,7 @@ export default function Header({ menuHidden = false }: { menuHidden?: boolean })
                   className="menu-link"
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               ) : link.href.startsWith("/") ? (
                 <Link
@@ -168,7 +176,7 @@ export default function Header({ menuHidden = false }: { menuHidden?: boolean })
                   className="menu-link"
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               ) : (
                 <a
@@ -176,7 +184,7 @@ export default function Header({ menuHidden = false }: { menuHidden?: boolean })
                   className="menu-link"
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </a>
               )}
             </li>

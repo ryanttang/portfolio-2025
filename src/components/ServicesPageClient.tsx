@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import Header from "@/components/Header";
+import LanguagePicker from "@/components/LanguagePicker";
+import { useLanguage } from "@/hooks/useLanguage";
 import { FaEnvelope } from "react-icons/fa";
 
 const tabs = [
@@ -258,6 +260,7 @@ export default function ServicesPageClient({
     ? terms.retainerTerms
     : DEFAULT_RETAINER_TERMS;
 
+  const { lang, setLang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabId>("overview");
   const [activeRetainer, setActiveRetainer] = useState(0);
   const [activeProjectSection, setActiveProjectSection] = useState<ProjectSectionId>("websites");
@@ -276,7 +279,10 @@ export default function ServicesPageClient({
         }}
       />
 
-      <Header />
+      <Header
+        t={t}
+        center={<LanguagePicker lang={lang} onChange={setLang} label={t("Language")} />}
+      />
 
       <main className="relative z-10 pt-24 sm:pt-28 pb-12 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
@@ -284,19 +290,19 @@ export default function ServicesPageClient({
           <header className="mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-3xl">
               <p className="text-[#fdf0d5] text-sm font-semibold mb-3 tracking-wide">
-                Ryan Tang · Services
+                {t("Ryan Tang · Services")}
               </p>
               <h1
                 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-[1.15] mb-4 tracking-tight"
                 style={{ textShadow: "0 4px 32px #232323cc" }}
               >
-                Digital &amp; Marketing Strategist
+                {t("Digital & Marketing Strategist")}
               </h1>
               <p className="text-[#fdf0d5] text-sm sm:text-base font-semibold tracking-wide mb-3">
-                Websites • Marketing • Strategy • Automation • AI • Analytics • Branding
+                {t("Websites • Marketing • Strategy • Automation • AI • Analytics • Branding")}
               </p>
               <p className="text-[#c4c4c8] text-base sm:text-lg font-bold leading-relaxed max-w-xl">
-                I design and build digital systems that help businesses grow.
+                {t("I design and build digital systems that help businesses grow.")}
               </p>
             </div>
             <a
@@ -308,14 +314,14 @@ export default function ServicesPageClient({
               }}
             >
               <FaEnvelope className="text-xs" />
-              Start a Conversation
+              {t("Start a Conversation")}
             </a>
           </header>
 
           {/* Tabs */}
           <div
             role="tablist"
-            aria-label="Service categories"
+            aria-label={t("Service categories")}
             className="flex gap-1 sm:gap-2 overflow-x-auto pb-1 mb-6 border-b border-[#fdf0d5]/20 scrollbar-none"
             style={{ scrollbarWidth: "none" }}
           >
@@ -337,7 +343,7 @@ export default function ServicesPageClient({
                   }`}
                   style={{ minWidth: "auto", minHeight: "auto" }}
                 >
-                  {tab.label}
+                  {t(tab.label)}
                 </button>
               );
             })}
@@ -355,7 +361,7 @@ export default function ServicesPageClient({
                   {overviewGroups.map((group) => (
                     <div key={group.title} className={cardClass}>
                       <h2 className="text-[#fdf0d5] text-sm tracking-wide mb-4 font-semibold">
-                        {group.title}
+                        {t(group.title)}
                       </h2>
                       <ul className="space-y-3">
                         {group.items.map((item) => (
@@ -363,12 +369,12 @@ export default function ServicesPageClient({
                             key={item.label}
                             className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-[#fdf0d5]/15 pb-3 last:border-0 last:pb-0"
                           >
-                            <span className="text-[#c4c4c8] text-base leading-snug">{item.label}</span>
+                            <span className="text-[#c4c4c8] text-base leading-snug">{t(item.label)}</span>
                             <span className="text-[#fdf0d5] text-xl font-extrabold whitespace-nowrap">
                               <span className="mr-1 text-[10px] sm:text-xs font-semibold text-[#a1a1aa]">
-                                From
+                                {t("From")}
                               </span>
-                              {item.price}
+                              {t(item.price)}
                             </span>
                           </li>
                         ))}
@@ -380,14 +386,14 @@ export default function ServicesPageClient({
                   <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-8">
                     <div>
                       <h2 className="text-[#fdf0d5] text-sm tracking-wide mb-1 font-semibold">
-                        Full Lifecycle
+                        {t("Full Lifecycle")}
                       </h2>
                       <p className="text-[#a1a1aa] text-sm sm:text-base leading-relaxed">
-                        What I Provide
+                        {t("What I Provide")}
                       </p>
                     </div>
                     <p className="text-[#fdf0d5]/70 text-xs font-semibold tracking-wide hidden sm:block">
-                      Strategy → Implementation → Growth
+                      {t("Strategy → Implementation → Growth")}
                     </p>
                   </div>
 
@@ -409,7 +415,7 @@ export default function ServicesPageClient({
                         >
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="pt-1 text-[#c4c4c8] text-base leading-snug">{step}</span>
+                        <span className="pt-1 text-[#c4c4c8] text-base leading-snug">{t(step)}</span>
                       </li>
                     ))}
                   </ol>
@@ -437,7 +443,7 @@ export default function ServicesPageClient({
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span className="text-center text-[#c4c4c8] text-sm leading-snug max-w-[7.5rem]">
-                            {step}
+                            {t(step)}
                           </span>
                         </li>
                       ))}
@@ -446,7 +452,7 @@ export default function ServicesPageClient({
                 </div>
                 <div className={`${cardClass} mt-3`}>
                   <h2 className="text-[#fdf0d5] text-sm tracking-wide mb-3 font-semibold">
-                    Combined Disciplines
+                    {t("Combined Disciplines")}
                   </h2>
                   <div className="flex flex-wrap gap-2">
                     {combinedServices.map((item) => (
@@ -454,14 +460,14 @@ export default function ServicesPageClient({
                         key={item}
                         className="text-sm sm:text-base text-[#c4c4c8] border border-[#fdf0d5]/20 rounded-lg px-2.5 py-1"
                       >
-                        {item}
+                        {t(item)}
                       </span>
                     ))}
                   </div>
                 </div>
                 <div className={`${cardClass} mt-3`}>
                   <h2 className="text-[#fdf0d5] text-sm tracking-wide mb-3 font-semibold">
-                    Skills
+                    {t("Skills")}
                   </h2>
                   <div className="flex flex-wrap gap-2">
                     {skills.map((item) => (
@@ -469,7 +475,7 @@ export default function ServicesPageClient({
                         key={item}
                         className="text-sm sm:text-base text-[#c4c4c8] border border-[#fdf0d5]/20 rounded-lg px-2.5 py-1"
                       >
-                        {item}
+                        {t(item)}
                       </span>
                     ))}
                   </div>
@@ -486,7 +492,7 @@ export default function ServicesPageClient({
                   <div className={`${cardClass} border-[#fdf0d5]/45`}>
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-5">
                       <h2 className="text-xl sm:text-2xl font-bold text-white">
-                        Web & Digital Marketing Consulting
+                        {t("Web & Digital Marketing Consulting")}
                       </h2>
                       <p className="text-[#fdf0d5] text-3xl font-extrabold shrink-0">
                         $2,250
@@ -494,27 +500,27 @@ export default function ServicesPageClient({
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="rounded-lg border border-[#fdf0d5]/20 bg-[#18181b]/40 p-4">
-                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">Strategy</h3>
+                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">{t("Strategy")}</h3>
                         <p className="text-[#a1a1aa] text-sm mb-3 leading-snug">
-                          Direction, priorities, and decision support
+                          {t("Direction, priorities, and decision support")}
                         </p>
                         <ul className="space-y-2">
                           {intensiveStrategy.map((item) => (
                             <li key={item} className="text-[#c4c4c8] text-base leading-snug">
-                              {item}
+                              {t(item)}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div className="rounded-lg border border-[#fdf0d5]/20 bg-[#18181b]/40 p-4">
-                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">Deliverables</h3>
+                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">{t("Deliverables")}</h3>
                         <p className="text-[#a1a1aa] text-sm mb-3 leading-snug">
-                          Hands-on outputs and executed work
+                          {t("Hands-on outputs and executed work")}
                         </p>
                         <ul className="space-y-2">
                           {intensiveDeliverables.map((item) => (
                             <li key={item} className="text-[#c4c4c8] text-base leading-snug">
-                              {item}
+                              {t(item)}
                             </li>
                           ))}
                         </ul>
@@ -523,12 +529,12 @@ export default function ServicesPageClient({
                   </div>
                   <div className={cardClass}>
                     <h3 className="text-[#fdf0d5] text-sm tracking-wide mb-3 font-semibold">
-                      Common Uses
+                      {t("Common Uses")}
                     </h3>
                     <ul className="space-y-2">
                       {dayRateExamples.map((item) => (
                         <li key={item} className="text-[#c4c4c8] text-base border-b border-[#fdf0d5]/10 pb-2 last:border-0 last:pb-0">
-                          {item}
+                          {t(item)}
                         </li>
                       ))}
                     </ul>
@@ -556,13 +562,13 @@ export default function ServicesPageClient({
                         <p
                           className="text-white font-semibold text-sm sm:text-base mb-1 leading-snug"
                         >
-                          {tier.name}
+                          {t(tier.name)}
                         </p>
                         <p
                           className="text-[#fdf0d5] text-lg sm:text-xl font-extrabold"
                         >
                           {tier.price}
-                          <span className="text-xs sm:text-sm font-semibold text-[#a1a1aa] ml-0.5">/mo</span>
+                          <span className="text-xs sm:text-sm font-semibold text-[#a1a1aa] ml-0.5">{t("/mo")}</span>
                         </p>
                       </button>
                     );
@@ -577,42 +583,42 @@ export default function ServicesPageClient({
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
                       <div>
                         <h2 className="text-2xl font-bold text-white mb-1">
-                          {tier.name}
+                          {t(tier.name)}
                         </h2>
-                        <p className="text-[#c4c4c8] text-base mb-1">{tier.positioning}</p>
-                        <p className="text-[#a1a1aa] text-base">{tier.bestFor}</p>
+                        <p className="text-[#c4c4c8] text-base mb-1">{t(tier.positioning)}</p>
+                        <p className="text-[#a1a1aa] text-base">{t(tier.bestFor)}</p>
                       </div>
                       <div className="shrink-0 sm:text-right">
                         <p className="text-[#fdf0d5] text-3xl font-extrabold">
                           {tier.price}
-                          <span className="text-base font-semibold text-[#a1a1aa] ml-1">/mo</span>
+                          <span className="text-base font-semibold text-[#a1a1aa] ml-1">{t("/mo")}</span>
                         </p>
-                        <p className="text-[#fdf0d5]/80 text-sm font-semibold mt-1">{tier.capacity}</p>
+                        <p className="text-[#fdf0d5]/80 text-sm font-semibold mt-1">{t(tier.capacity)}</p>
                       </div>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="rounded-lg border border-[#fdf0d5]/20 bg-[#18181b]/40 p-4">
-                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">Strategy</h3>
+                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">{t("Strategy")}</h3>
                         <p className="text-[#a1a1aa] text-sm mb-3 leading-snug">
-                          Direction, priorities, and decision support
+                          {t("Direction, priorities, and decision support")}
                         </p>
                         <ul className="space-y-2">
                           {tier.strategy.map((item) => (
                             <li key={item} className="text-[#c4c4c8] text-base leading-snug">
-                              {item}
+                              {t(item)}
                             </li>
                           ))}
                         </ul>
                       </div>
                       <div className="rounded-lg border border-[#fdf0d5]/20 bg-[#18181b]/40 p-4">
-                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">Deliverables</h3>
+                        <h3 className="text-[#fdf0d5] text-sm font-semibold mb-1">{t("Deliverables")}</h3>
                         <p className="text-[#a1a1aa] text-sm mb-3 leading-snug">
-                          Hands-on outputs and executed work
+                          {t("Hands-on outputs and executed work")}
                         </p>
                         <ul className="space-y-2">
                           {tier.deliverables.map((item) => (
                             <li key={item} className="text-[#c4c4c8] text-base leading-snug">
-                              {item}
+                              {t(item)}
                             </li>
                           ))}
                         </ul>
@@ -630,7 +636,7 @@ export default function ServicesPageClient({
             >
                 <div
                   role="tablist"
-                  aria-label="Project categories"
+                  aria-label={t("Project categories")}
                   className="flex flex-wrap gap-2 mb-5"
                 >
                   {projectSections.map((section) => {
@@ -651,14 +657,14 @@ export default function ServicesPageClient({
                         }`}
                         style={{ minWidth: "auto", minHeight: "auto" }}
                       >
-                        {section.label}
+                        {t(section.label)}
                       </button>
                     );
                   })}
                 </div>
 
                 <p className="mb-5 text-[10px] sm:text-xs font-semibold text-[#a1a1aa]">
-                  Rates shown are starting points — final pricing depends on scope.
+                  {t("Rates shown are starting points — final pricing depends on scope.")}
                 </p>
 
                 {projectSections.map((section) => (
@@ -669,12 +675,12 @@ export default function ServicesPageClient({
                     aria-labelledby={`project-tab-${section.id}`}
                     hidden={activeProjectSection !== section.id}
                   >
-                    <h2 className="sr-only">{section.label}</h2>
+                    <h2 className="sr-only">{t(section.label)}</h2>
                     <div className="grid gap-2 sm:gap-3 mb-4 grid-cols-2 lg:grid-cols-3">
                       {section.items.map((row) => (
                         <div key={row.project} className={cardClass}>
                           <h3 className="text-[#c4c4c8] text-sm sm:text-base mb-2 leading-snug font-normal">
-                            {row.project}
+                            {t(row.project)}
                           </h3>
                           <p className="text-[#fdf0d5] text-base sm:text-lg font-extrabold">
                             {row.range}
@@ -686,27 +692,27 @@ export default function ServicesPageClient({
                     {section.id === "websites" && (
                       <div className="grid sm:grid-cols-2 gap-3 mb-4">
                         <div className={cardClass}>
-                          <p className="text-[#a1a1aa] text-xs tracking-wide mb-1">Basic Website</p>
+                          <p className="text-[#a1a1aa] text-xs tracking-wide mb-1">{t("Basic Website")}</p>
                           <h3 className="text-lg font-bold text-white mb-1">
-                            Design & Development
+                            {t("Design & Development")}
                           </h3>
                           <p className="text-[#fdf0d5] text-3xl font-extrabold mb-2">
                             $7,000
                           </p>
                           <p className="text-[#a1a1aa] text-sm leading-relaxed">
-                            Website design and development as a standalone deliverable.
+                            {t("Website design and development as a standalone deliverable.")}
                           </p>
                         </div>
                         <div className={`${cardClass} border-[#fdf0d5]/50`}>
-                          <p className="text-[#fdf0d5] text-xs tracking-wide mb-1">Growth-Focused</p>
+                          <p className="text-[#fdf0d5] text-xs tracking-wide mb-1">{t("Growth-Focused")}</p>
                           <h3 className="text-lg font-bold text-white mb-1">
-                            Business Growth System
+                            {t("Business Growth System")}
                           </h3>
                           <p className="text-[#fdf0d5] text-3xl font-extrabold mb-2">
                             $11,000
                           </p>
                           <p className="text-[#a1a1aa] text-sm leading-relaxed">
-                            Strategy, custom site, SEO, analytics, lead gen, and launch support.
+                            {t("Strategy, custom site, SEO, analytics, lead gen, and launch support.")}
                           </p>
                         </div>
                       </div>
@@ -715,7 +721,7 @@ export default function ServicesPageClient({
                     {(section.id === "websites" || section.id === "custom") && (
                       <div className={cardClass}>
                         <h3 className="text-[#fdf0d5] text-sm tracking-wide mb-3 font-semibold">
-                          What Drives Pricing
+                          {t("What Drives Pricing")}
                         </h3>
                         <div className="flex flex-wrap gap-1.5">
                           {complexityFactors.map((item) => (
@@ -723,7 +729,7 @@ export default function ServicesPageClient({
                               key={item}
                               className="text-sm text-[#c4c4c8] border border-[#fdf0d5]/20 rounded-lg px-2 py-1"
                             >
-                              {item}
+                              {t(item)}
                             </span>
                           ))}
                         </div>
@@ -733,7 +739,7 @@ export default function ServicesPageClient({
                     {section.id === "systems" && (
                       <div className={cardClass}>
                         <h3 className="text-[#fdf0d5] text-sm tracking-wide mb-3 font-semibold">
-                          What Drives Pricing
+                          {t("What Drives Pricing")}
                         </h3>
                         <div className="flex flex-wrap gap-1.5">
                           {systemsComplexityFactors.map((item) => (
@@ -741,7 +747,7 @@ export default function ServicesPageClient({
                               key={item}
                               className="text-sm text-[#c4c4c8] border border-[#fdf0d5]/20 rounded-lg px-2 py-1"
                             >
-                              {item}
+                              {t(item)}
                             </span>
                           ))}
                         </div>
@@ -757,43 +763,44 @@ export default function ServicesPageClient({
               aria-labelledby="tab-terms"
               hidden={activeTab !== "terms"}
             >
-                <h2 className="sr-only">Terms</h2>
+                <h2 className="sr-only">{t("Terms")}</h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   <div className={cardClass}>
                     <h3 className="text-base font-semibold text-white mb-3">
-                      Project Terms
+                      {t("Project Terms")}
                     </h3>
                     <ul className="space-y-2">
                       {projectTerms.map((item) => (
                         <li key={item} className="flex gap-2 text-[#c4c4c8] text-sm sm:text-base">
                           <span className="text-[#fdf0d5] shrink-0">—</span>
-                          {item}
+                          {t(item)}
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div className={cardClass}>
                     <h3 className="text-base font-semibold text-white mb-3">
-                      Retainer Terms
+                      {t("Retainer Terms")}
                     </h3>
                     <ul className="space-y-2">
                       {retainerTerms.map((item) => (
                         <li key={item} className="flex gap-2 text-[#c4c4c8] text-sm sm:text-base">
                           <span className="text-[#fdf0d5] shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#fdf0d5]" />
-                          {item}
+                          {t(item)}
                         </li>
                       ))}
                     </ul>
                   </div>
                   <div className={`${cardClass} sm:col-span-2 lg:col-span-1`}>
                     <h3 className="text-base font-semibold text-white mb-3">
-                      Payment Terms
+                      {t("Payment Terms")}
                     </h3>
                     <ol className="space-y-2.5 text-[#c4c4c8] text-base">
-                      {projectPaymentLines.map((line) => {
+                      {projectPaymentLines.map((sourceLine) => {
+                        const line = t(sourceLine);
                         const match = line.match(/^(\d+%)\s*(.*)$/);
                         return (
-                          <li key={line} className="flex gap-2">
+                          <li key={sourceLine} className="flex gap-2">
                             {match ? (
                               <>
                                 <span className="text-[#fdf0d5] font-bold">{match[1]}</span>
@@ -807,7 +814,7 @@ export default function ServicesPageClient({
                       })}
                     </ol>
                     {projectPaymentNote && (
-                      <p className="text-[#a1a1aa] text-sm mt-3">{projectPaymentNote}</p>
+                      <p className="text-[#a1a1aa] text-sm mt-3">{t(projectPaymentNote)}</p>
                     )}
                   </div>
                 </div>
@@ -816,7 +823,7 @@ export default function ServicesPageClient({
 
           <footer className="mt-10 pt-6 border-t border-[#fdf0d5]/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-base text-[#a1a1aa]">
             <Link href="/" className="hover:text-[#fdf0d5] transition tracking-wide uppercase text-sm font-semibold">
-              ← Back to portfolio
+              ← {t("Back to portfolio")}
             </Link>
             <a href="mailto:hello@ryantang.site" className="hover:text-[#fdf0d5] transition">
               hello@ryantang.site

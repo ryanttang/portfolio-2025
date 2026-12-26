@@ -45,7 +45,13 @@ const projects = [
   },
 ] as const;
 
-export default function DevProjectsModal({ onClose }: { onClose: () => void }) {
+export default function DevProjectsModal({
+  onClose,
+  t = (text) => text,
+}: {
+  onClose: () => void;
+  t?: (text: string) => string;
+}) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -83,14 +89,14 @@ export default function DevProjectsModal({ onClose }: { onClose: () => void }) {
         style={{ maxHeight: "90vh" }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button type="button" onClick={onClose} className={modalCloseBtn} aria-label="Close">
+        <button type="button" onClick={onClose} className={modalCloseBtn} aria-label={t("Close")}>
           ✕
         </button>
         <h2
           id="dev-projects-title"
           className="text-xl sm:text-2xl font-extrabold mb-2 text-[#18181b] tracking-widest uppercase text-center"
         >
-          Development Projects
+          {t("Development Projects")}
         </h2>
         <div
           className="w-12 h-1 bg-[#fdf0d5] rounded-full mb-6 mx-auto"
@@ -108,7 +114,7 @@ export default function DevProjectsModal({ onClose }: { onClose: () => void }) {
                 {project.title}
               </a>
               <span className="text-xs sm:text-sm text-gray-700 mt-2 mb-3 text-center">
-                {project.description}
+                {t(project.description)}
               </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
