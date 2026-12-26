@@ -1,5 +1,6 @@
 "use client";
 
+import LanguageFlag from "@/components/icons/LanguageFlag";
 import { languages, type Lang } from "@/lib/i18n/translations";
 
 export default function LanguagePicker({
@@ -29,13 +30,14 @@ export default function LanguagePicker({
             aria-label={option.name}
             aria-pressed={selected}
             onClick={() => onChange(option.code)}
-            className={`h-8 w-7 cursor-pointer text-xs font-semibold transition focus-visible:outline-1 focus-visible:outline-current ${
+            className={`inline-flex h-8 cursor-pointer items-center gap-1 px-1 sm:px-1.5 text-xs font-semibold transition focus-visible:outline-1 focus-visible:outline-current ${
               selected
                 ? "text-[#fdf0d5] underline underline-offset-4"
                 : "text-[#a1a1aa] hover:text-white"
             }`}
             style={{ minWidth: "auto", minHeight: "auto" }}
           >
+            <LanguageFlag lang={option.code} />
             {option.short}
           </button>
         );
