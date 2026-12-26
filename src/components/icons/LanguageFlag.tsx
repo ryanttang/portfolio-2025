@@ -34,11 +34,20 @@ const flags: Record<Lang, ReactNode> = {
       />
     </>
   ),
-  // Spain, without the coat of arms
+  // Mexico, with the eagle emblem simplified (without it, this reads as Italy)
   es: (
     <>
-      <path fill="#aa151b" d="M0 0h30v20H0z" />
-      <path fill="#f1bf00" d="M0 5h30v10H0z" />
+      <path fill="#fff" d="M0 0h30v20H0z" />
+      <path fill="#006847" d="M0 0h10v20H0z" />
+      <path fill="#ce1126" d="M20 0h10v20H20z" />
+      <ellipse cx="15" cy="9.3" rx="2.6" ry="3" fill="#8c5a2b" />
+      <path
+        fill="none"
+        stroke="#3f8f3a"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        d="M11.6 10.6a3.6 3.6 0 0 0 6.8 0"
+      />
     </>
   ),
 };
