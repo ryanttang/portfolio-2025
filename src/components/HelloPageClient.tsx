@@ -51,7 +51,7 @@ export default function HelloPageClient({ content }: { content: HelloContent }) 
 
       <Header
         t={t}
-        center={<LanguagePicker lang={lang} onChange={setLang} label={t("Language")} />}
+        actions={<LanguagePicker lang={lang} onChange={setLang} label={t("Language")} />}
       />
 
       <main className="relative z-10 pt-24 sm:pt-28 pb-16 px-4 sm:px-6">

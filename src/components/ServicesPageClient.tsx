@@ -281,7 +281,7 @@ export default function ServicesPageClient({
 
       <Header
         t={t}
-        center={<LanguagePicker lang={lang} onChange={setLang} label={t("Language")} />}
+        actions={<LanguagePicker lang={lang} onChange={setLang} label={t("Language")} />}
       />
 
       <main className="relative z-10 pt-24 sm:pt-28 pb-12 px-4 sm:px-6">

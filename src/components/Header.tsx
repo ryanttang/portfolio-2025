@@ -10,12 +10,12 @@ const navLinks = [
 
 export default function Header({
   menuHidden = false,
-  center,
+  actions,
   t = (text) => text,
 }: {
   menuHidden?: boolean;
-  /** Optional content for the middle of the bar, e.g. the language picker. */
-  center?: React.ReactNode;
+  /** Optional content beside the menu button, e.g. the language picker. */
+  actions?: React.ReactNode;
   t?: (text: string) => string;
 }) {
   const [open, setOpen] = useState(false);
@@ -58,10 +58,12 @@ export default function Header({
             100% { transform: rotate(-10deg); }
           }
         `}</style>
-        <div className="col-span-1 justify-self-center">{center}</div>
+        <div className="col-span-1" />
         {/* Hamburger Menu */}
+        <div className="col-span-1 justify-self-end flex items-center gap-2 sm:gap-3">
+        {actions}
         <button
-          className={`flex flex-col justify-center items-center w-14 h-14 col-span-1 justify-self-end transition-opacity duration-200${menuHidden ? " invisible pointer-events-none" : ""}`}
+          className={`flex flex-col justify-center items-center w-14 h-14 shrink-0 transition-opacity duration-200${menuHidden ? " invisible pointer-events-none" : ""}`}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -85,6 +87,7 @@ export default function Header({
           <span className={`hamburger-bar ${open ? 'open-middle' : ''}`}></span>
           <span className={`hamburger-bar ${open ? 'open-bottom' : ''}`}></span>
         </button>
+        </div>
         <style jsx>{`
           .hamburger-animate {
             transition: filter 0.22s cubic-bezier(.4,0,.2,1);

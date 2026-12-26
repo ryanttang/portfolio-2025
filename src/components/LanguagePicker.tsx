@@ -15,7 +15,7 @@ export default function LanguagePicker({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex shrink-0 overflow-hidden rounded-full border-2 border-[#fdf0d5]/50 bg-[#232323]"
+      className="inline-flex shrink-0 rounded-md bg-[#18181b]/70"
       style={{ fontFamily: "var(--font-saira), Saira, sans-serif" }}
     >
       {languages.map((option) => {
@@ -29,14 +29,14 @@ export default function LanguagePicker({
             aria-label={option.name}
             aria-pressed={selected}
             onClick={() => onChange(option.code)}
-            className={`h-11 cursor-pointer px-3 md:px-4 text-sm font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current ${
+            className={`h-8 w-7 cursor-pointer text-xs font-semibold transition focus-visible:outline-1 focus-visible:outline-current ${
               selected
-                ? "bg-[#fdf0d5] text-[#18181b]"
-                : "text-[#f5f5f5] hover:bg-[#fdf0d5]/15"
+                ? "text-[#fdf0d5] underline underline-offset-4"
+                : "text-[#a1a1aa] hover:text-white"
             }`}
+            style={{ minWidth: "auto", minHeight: "auto" }}
           >
-            <span className="md:hidden">{option.short}</span>
-            <span className="hidden md:inline">{option.name}</span>
+            {option.short}
           </button>
         );
       })}
